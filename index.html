@@ -35,14 +35,14 @@
   <!-- STAGE 0 · INPUT -->
   <section class="stage" data-stage="input">
     <h2><span class="stage-no">01</span> 写下你的电报 · COMPOSE</h2>
-    <textarea id="msgInput" maxlength="60" rows="2"
+    <textarea id="msgInput" maxlength="60" rows="2" aria-label="电报内容 Telegram message (max 60 characters)"
       placeholder="例如：我已平安到家 / I MADE IT HOME">I MADE IT HOME</textarea>
     <div class="input-row">
       <span id="charCount">14 / 60</span>
       <span class="hint">中英均可 · 中文自动转拼音发报 · Ctrl/⌘+Enter 发报</span>
       <button id="sendBtn" class="brass-btn big">⚡ 发 报 SEND</button>
     </div>
-    <p id="inputNote" class="note"></p>
+    <p id="inputNote" class="note" role="status" aria-live="polite"></p>
   </section>
 
   <!-- STAGE 1 · TYPEWRITER -->
@@ -59,13 +59,13 @@
   <section class="stage" data-stage="morse">
     <h2><span class="stage-no">03</span> 摩尔斯电报 · MORSE KEY <small>灯光与蜂鸣同出一台调度器，永不漂移</small></h2>
     <div class="key-desk">
-      <div id="keyLamp" class="key-lamp"></div>
+      <div id="keyLamp" class="key-lamp" aria-hidden="true"></div>
       <div class="key-now">NOW SENDING <b id="morseNow">—</b></div>
       <div class="key-controls">
         <span class="ctl-label">速度 SPEED</span>
-        <button class="speed-btn" data-unit="120">慢 SLOW</button>
-        <button class="speed-btn sel" data-unit="80">中 MED</button>
-        <button class="speed-btn" data-unit="50">快 FAST</button>
+        <button class="speed-btn" data-unit="120" aria-pressed="false">慢 SLOW</button>
+        <button class="speed-btn sel" data-unit="80" aria-pressed="true">中 MED</button>
+        <button class="speed-btn" data-unit="50" aria-pressed="false">快 FAST</button>
         <button id="morsePause" class="ghost-btn">⏸ 暂停 PAUSE</button>
       </div>
     </div>
@@ -75,9 +75,9 @@
   <!-- STAGE 3 · SHORTWAVE -->
   <section class="stage" data-stage="radio">
     <h2><span class="stage-no">04</span> 短波传输 · SHORTWAVE <small>信号要穿过一整片噪声海</small></h2>
-    <canvas id="waveCanvas" width="920" height="170"></canvas>
+    <canvas id="waveCanvas" width="920" height="170" role="img" aria-label="Shortwave signal waveform"></canvas>
     <div class="radio-row">
-      <span id="radioStatus" class="radio-status">STANDBY</span>
+      <span id="radioStatus" class="radio-status" role="status" aria-live="polite">STANDBY</span>
       <button id="retransmitBtn" class="brass-btn" style="display:none">↻ 重发本段 RETRANSMIT</button>
     </div>
   </section>
@@ -102,7 +102,7 @@
     <p class="game-intro">换你来当报务员：电键只闪灯、只发声，不给答案。10 题，听出字母与单词，连对有加分。<br>
     <span class="en">Hear the code. Name the letter. Earn your operator rank.</span></p>
     <div class="game-desk">
-      <div id="gameLamp" class="key-lamp"></div>
+      <div id="gameLamp" class="key-lamp" aria-hidden="true"></div>
       <div class="game-meta">
         <span id="gameRound">ROUND – / 10</span>
         <span id="gameScore">SCORE 0</span>
@@ -111,7 +111,7 @@
     </div>
     <div class="clock-track"><div id="gameClockBar" class="clock-bar"></div></div>
     <div id="gamePanel" class="game-panel" style="display:none">
-      <div id="gameFeedback" class="game-feedback">Listen… 听发报</div>
+      <div id="gameFeedback" class="game-feedback" role="status" aria-live="polite">Listen… 听发报</div>
       <div id="gameOptions" class="game-options"></div>
       <button id="gameReplay" class="ghost-btn">🔁 重听一遍 REPLAY（多听一次扣分）</button>
     </div>

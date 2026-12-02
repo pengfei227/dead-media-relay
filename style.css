@@ -267,6 +267,13 @@ body {
 .foot code { color: var(--brass-hi); }
 .foot-73 { font-family: Georgia, serif; font-size: 16px; color: var(--brass); letter-spacing: 0.1em; }
 
+/* ---------- accessibility ---------- */
+button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
 @media (max-width: 640px) {
   .desk { padding: 18px 12px 44px; }
   .stage { padding: 16px 14px 20px; }

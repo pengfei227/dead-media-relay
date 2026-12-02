@@ -198,6 +198,9 @@
     });
     document.addEventListener('keydown', function (e) {
       if (!state || state.locked || els.panel.style.display === 'none') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === 'TEXTAREA' || tag === 'INPUT') return; /* typing a telegram, not answering */
       var k = e.key.toUpperCase();
       if (/^[A-Z]$/.test(k) && state.target.length === 1) {
         var btns = els.options.querySelectorAll('.opt-btn');

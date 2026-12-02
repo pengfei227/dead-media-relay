@@ -33,7 +33,8 @@
       s.classList.toggle('active', mine === cur);
     });
     var active = document.querySelector('.stage[data-stage="' + name + '"]');
-    if (active) active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (active) active.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   }
 
   /* Build a token timeline with an exact token→character map, so the
@@ -163,6 +164,7 @@
   function stageRadio(done) {
     setStage('radio');
     els.radioStatus.textContent = 'TUNING… 调谐中';
+    els.radioStatus.classList.remove('lost');
     els.retransmitBtn.style.display = 'none';
     run.radio = new A.Radio();
     run.radio.start();
@@ -409,18 +411,22 @@
     };
     run = { unit: 80, stage: 'input', cancelled: false, radioAttempt: 1 };
 
-    els.input.addEventListener('input', function () {
-      els.count.textContent = els.input.value.length + ' / 60';
-    });
+    function updateCount() { els.count.textContent = els.input.value.length + ' / 60'; }
+    els.input.addEventListener('input', updateCount);
+    updateCount();
     els.sendBtn.addEventListener('click', startRun);
     els.input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) startRun();
+      /* The shortcut must respect the disabled SEND button mid-relay. */
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !els.sendBtn.disabled) startRun();
     });
 
     document.querySelectorAll('.speed-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         document.querySelectorAll('.speed-btn').forEach(function (x) { x.classList.remove('sel'); });
         b.classList.add('sel');
+        document.querySelectorAll('.speed-btn').forEach(function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
         run.unit = parseInt(b.getAttribute('data-unit'), 10);
         if (run.player) run.player.unit = run.unit;
       });

@@ -17,8 +17,10 @@ stitched together into one living pipeline, each doing its real job.
 
 ## ▶ Play it
 
-Open `index.html` — locally, or on the GitHub Pages deployment. No build
-step, no server, no sign-up. Headphones recommended: every click, beep and
+Open `index.html` — locally (double-click works, since there are no ES
+modules) or on the GitHub Pages deployment. No build step, no server, no
+sign-up. If your browser blocks `file://` features, any static server works,
+e.g. `python3 -m http.server` in the repo root. Headphones recommended: every click, beep and
 burst of static is synthesized live.
 
 1. **Compose** — up to 60 characters, English or Chinese (Chinese is
@@ -41,6 +43,19 @@ sends a letter — later a short word — by light and sound only. Guess it
 against the clock through 10 rounds and earn an operator rank, from
 见习报务员 (Trainee) to 首席报务员 (Chief Operator).
 
+### Controls
+
+- **SEND** (or **Ctrl/⌘ + Enter** in the text box) starts the relay.
+- **SLOW / MED / FAST** sets the Morse speed (dit = 120 / 80 / 50 ms); it
+  can be changed mid-transmission.
+- **PAUSE / RESUME** halts the Morse key; **RETRANSMIT** re-runs the
+  shortwave leg after the signal is lost.
+- **DOWNLOAD** saves the telegram as `telegram-YYYYMMDD-HHmm.png`;
+  **SEND ANOTHER** resets the relay.
+- In the Decode Challenge, click an answer or press the letter key on your
+  keyboard (letter rounds).
+- If the browser has no Web Audio support, the visuals still run silently.
+
 ## 🔊 The sound is the trick
 
 There are **no audio files** in this repository. Everything is synthesized
@@ -55,7 +70,7 @@ with the Web Audio API:
 
 ## 🛠 Tech
 
-Vanilla HTML/CSS/JS. Classic scripts, one `DMR` namespace, four modules:
+Vanilla HTML/CSS/JS. Classic scripts, one `DMR` namespace, five modules loaded in this order (see the `<script>` tags in `index.html`):
 
 | File | Job |
 |---|---|
